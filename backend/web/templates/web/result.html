@@ -1,0 +1,31 @@
+{% extends 'web/base.html' %}
+{% block title %}
+Natija
+{% endblock title %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4 text-center">
+                <h1 class="h3 mb-3">Test tugadi</h1>
+                <p class="mb-1">
+                    Fan <strong>{{ category_name }}</strong>
+                </p>
+                <p class="mb-3">
+                    Level <strong>{{ level }}</strong>
+                </p>
+                <h2 class="display-6 mb-3">
+                    {{ correct }}/{{ total }} ta togri javob
+                </h2>
+                <p class="lead mb-3">
+                    Umumiy foiz <strong>{{ percent }}%</strong>
+                </p>
+                <a href="{% url 'home' %}" class="btn btn-primary btn-lg w-100">Qaytadan boshlash</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

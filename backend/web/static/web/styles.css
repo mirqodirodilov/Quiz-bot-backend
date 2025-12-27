@@ -1,0 +1,21 @@
+body.bg-gradient {
+    background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+    min-height:100vh;
+    color: #f9fafb;
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(148,163,184,0.3)
+}
+.card {
+    background-color:#0b1120;
+    color:#e5e7eb;
+}
+
+.card .form-label{
+    color:#e5e7eb;
+}
+
+.alert {
+    border-radius:0.75rem;
+}

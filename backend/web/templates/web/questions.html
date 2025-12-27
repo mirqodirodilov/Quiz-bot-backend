@@ -1,0 +1,52 @@
+{% extends 'web/base.html' %}
+{% block title %}
+Savol {{ current_index|add:1 }}
+{% endblock title %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="badge bg-secondary me-2">
+                            {{ category_name }}
+                        </span>
+                        <span class="badge bg-secondary me-2">
+                            LEVEL: {{ level }}
+                        </span>
+                    </div>
+                    <div class="text-muted small">
+                        Savol {{ current_index|add:1 }}/{{ total }}
+                    </div>
+                </div>
+                <h2 class="h5 mb-3">
+                    {{ question.text }}
+                </h2>
+
+                <form method="post" action="{% url 'questions' %}">
+                    {% csrf_token %}
+                    <div class="list-group mb-4">
+                        {% for option in question.options.all %}
+                        <label class="list-group-item list-group-item-action">
+                            <input
+                                    class="form-check-input me-2"
+                                    type="radio"
+                                    name="option"
+                                    value="{{ option.id }}"
+                                    required
+                            >
+                            {{ option.text }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Keyingi savol</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
